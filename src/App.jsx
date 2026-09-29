@@ -12,14 +12,17 @@ import './App.css';
 
 // Función auxiliar para extraer el rol desde el token de Azure
 export const obtenerRol = (accounts) => {
-  if (accounts.length > 0 && accounts[0].idTokenClaims) {
-    const claims = accounts[0].idTokenClaims;
-    // Dependiendo de cómo configuraste el User Flow, el rol puede venir en 'roles' o 'extension_Rol'
-    if (claims.rol && claims.rol.length > 0) return claims.rol[0];
-    if (claims.extension_Rol) return claims.extension_Rol;
+  if (accounts && accounts.length > 0) {
+    // MSAL guarda los claims decodificados del ID Token aquí
+    const roles = accounts[0].idTokenClaims?.roles;
+    
+    // Si el usuario tiene roles asignados en Azure, retornamos el primero
+    if (roles && roles.length > 0) {
+      return roles[0]; 
+    }
   }
-  // Rol por defecto en caso de que el token no traiga el claim durante las pruebas
-  return 'Recepcionista'; 
+  // Rol por defecto de solo lectura si no hay sesión o no tiene rol asignado
+  return 'Huesped'; 
 };
 
 function RutaProtegida({ rolesPermitidos, children }) {
@@ -69,7 +72,7 @@ function Navegacion() {
         <nav>
           <Link to="/dashboard">Dashboard</Link>
 
-          {(rol === 'Admin' || rol === 'Recepcionista' || rol === 'Huésped') && (
+          {(rol === 'Admin' || rol === 'Recepcionista' || rol === 'Huesped') && (
             <Link to="/reservations">Reservas</Link>
           )}
 
@@ -102,7 +105,7 @@ function App() {
         <Route path="/dashboard" element={<Dashboard />} />
         
         <Route path="/reservations" element={
-          <RutaProtegida rolesPermitidos={['Admin', 'Recepcionista', 'Huésped']}>
+          <RutaProtegida rolesPermitidos={['Admin', 'Recepcionista', 'Huesped']}>
             <Reservations />
           </RutaProtegida>
         } />

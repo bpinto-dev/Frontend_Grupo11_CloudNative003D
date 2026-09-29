@@ -1,5 +1,5 @@
 import { useMsal } from "@azure/msal-react";
-import { apiRequest } from "../authConfig"; // Asegúrate de tener este archivo creado previamente
+import { apiRequest } from "../authConfig";
 
 function Login() {
   const { instance } = useMsal();

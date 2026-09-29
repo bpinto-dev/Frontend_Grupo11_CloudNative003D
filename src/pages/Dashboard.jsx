@@ -174,9 +174,9 @@ function Dashboard() {
       )}
 
       {/* =================================================
-          HUÉSPED
+          HUESPED
           ================================================= */}
-      {rol === 'Huésped' && (
+      {rol === 'Huesped' && (
         <section className="dashboard-section">
           <h2>Mis reservas</h2>
           <div className="reservation-list">
