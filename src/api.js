@@ -36,7 +36,16 @@ export const fetchWithToken = async (endpoint, options = {}) => {
 
         // Realizamos la llamada al API Gateway
         const res = await fetch(`${API_GATEWAY_URL}${endpoint}`, fetchOptions);
-        
+
+        if (!res.ok) {
+            const errorText = await res.text();
+            throw new Error(`Error HTTP ${res.status}: ${errorText}`);
+        }
+
+        if (res.status === 204) {
+            return null;
+        }
+
         // Retornar la respuesta en JSON
         return res.json();
     } catch (error) {
